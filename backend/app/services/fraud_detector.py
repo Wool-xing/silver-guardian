@@ -7,9 +7,8 @@ import sys
 import logging
 from pathlib import Path
 
-_shared_root = Path(__file__).resolve().parent.parent.parent.parent.parent
-if str(_shared_root) not in sys.path:
-    sys.path.insert(0, str(_shared_root))
+from app.core._shared_path import setup_shared_path
+setup_shared_path()
 from _shared.regional.fraud import get_fraud_detector
 
 logger = logging.getLogger("silver-guardian")
