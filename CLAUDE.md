@@ -17,6 +17,7 @@ cd backend && docker compose -p silver-guardian up -d
 # Frontend
 cd web && npm run dev        # proxies /api → localhost:8003
 cd web && npm run build
+cd web && npm run test       # vitest
 ```
 
 ## Architecture
@@ -49,6 +50,12 @@ backend/app/
 - **Medication**: elder_id FK, drug_name, dosage, frequency, reminder_times(JSONB), start_date, end_date
 - **MedicationLog**: medication_id FK, taken_at, confirmed_by
 - **Task**: elder_id FK, guardian_id FK, task_type, task_data(JSONB), status, result_summary
+
+## Differentiated Features
+
+- **Fraud detection** (`_shared/regional/fraud.py`): weighted risk scoring (0-100), phone number analysis, call pattern tracking, URL/shortened-link detection
+- **Activity monitoring**: step tracking, location history, daily AI briefs
+- **Medication reminders**: scheduled medication with adherence tracking
 
 ## Ports
 
