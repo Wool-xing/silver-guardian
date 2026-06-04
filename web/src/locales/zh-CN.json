@@ -1,0 +1,191 @@
+{
+  "common": {
+    "loading": "加载中...",
+    "save": "保存",
+    "cancel": "取消",
+    "delete": "删除",
+    "confirm": "确认",
+    "search": "搜索",
+    "back": "返回",
+    "logout": "退出登录",
+    "retry": "重试",
+    "reload": "刷新页面",
+    "noData": "暂无数据",
+    "close": "关闭"
+  },
+  "auth": {
+    "login": "登录",
+    "register": "注册",
+    "phone": "手机号",
+    "password": "密码",
+    "name": "姓名（选填）",
+    "loginPrompt": "已有账号？",
+    "registerPrompt": "没有账号？",
+    "loggingIn": "登录中...",
+    "registering": "注册中...",
+    "invalidCredentials": "手机号或密码错误",
+    "phoneRegistered": "手机号已注册",
+    "phoneRequired": "请输入手机号",
+    "phoneInvalid": "手机号格式不正确",
+    "passwordRequired": "请输入密码",
+    "passwordTooShort": "密码至少6位",
+    "operationFailed": "操作失败，请重试",
+    "defaultName": "子女",
+    "appName": "银发守护",
+    "appTagline": "守护父母的每一天"
+  },
+  "nav": {
+    "dashboard": "仪表盘",
+    "subscriptions": "订阅列表",
+    "optimize": "优化中心",
+    "alerts": "提醒中心",
+    "settings": "设置",
+    "income": "收入管理",
+    "insurance": "社保保障",
+    "tax": "税务中心",
+    "hospitals": "宠物医院",
+    "priceSearch": "价格搜索",
+    "myPets": "我的宠物",
+    "disputes": "鉴定中心",
+    "safety": "安全守护",
+    "tasks": "代办中心",
+    "health": "健康",
+    "family": "家庭管理",
+    "products": "商品库存",
+    "orders": "订单管理",
+    "customers": "客户管理",
+    "expenses": "支出管理",
+    "insights": "AI洞察"
+  },
+  "settings": {
+    "title": "设置",
+    "alertNotifications": "告警通知",
+    "savePrefs": "保存偏好",
+    "prefsSaved": "偏好已保存",
+    "alertItems": {
+      "anomaly": "异常活动告警",
+      "anomalyDesc": "步数骤降、长时间未出门等异常时通知",
+      "fraud": "诈骗风险告警",
+      "fraudDesc": "检测到可疑来电或短信时立即通知",
+      "medication": "用药提醒",
+      "medicationDesc": "老人漏服药物时通知",
+      "dailyBrief": "每日简报推送",
+      "dailyBriefDesc": "每天早上9点推送前一天活动简报"
+    },
+    "emergencyContacts": "紧急联系人",
+    "emergencyDesc": "紧急情况下系统将优先通知这些联系人",
+    "namePlaceholder": "姓名",
+    "phonePlaceholder": "手机号",
+    "addContact": "添加联系人",
+    "about": "关于",
+    "appName": "银发守护 v1.0.0",
+    "appDesc": "AI驱动的老人远程守护平台 — 活动监测 · 诈骗拦截 · 用药提醒 · 远程代办",
+    "logout": "退出登录",
+    "language": "语言"
+  },
+  "errorBoundary": {
+    "title": "页面出现了问题",
+    "unknownError": "未知错误"
+  },
+  "pagination": {
+    "showing": "显示 {{start}}-{{end}}，共 {{total}} 条",
+    "prev": "上一页",
+    "next": "下一页"
+  },
+  "dashboard": {
+    "title": "守护面板",
+    "subtitle": "家人的日常状态与异常检测",
+    "loadFailed": "加载失败: ",
+    "elderCreated": "已添加父母档案",
+    "createFailed": "创建失败: ",
+    "briefsRefreshed": "已为{{count}}位老人刷新简报",
+    "noEldersHint": "暂无老人，请先添加",
+    "aiFailed": "AI分析失败，请检查API配置",
+    "aiBriefAll": "AI一键简报",
+    "addElder": "+ 添加父母",
+    "elderName": "父母姓名",
+    "elderPhone": "父母手机号",
+    "guardedElders": "守护老人",
+    "pendingAlerts": "待处理告警",
+    "pendingTasks": "待办事项",
+    "familyMembers": "家人数",
+    "anomaly": {
+      "normal": "正常",
+      "warning": "注意",
+      "critical": "异常",
+      "suspicious": "可疑"
+    },
+    "recentSteps": "近7日步数",
+    "stepsUnit": "步",
+    "steps": "步数",
+    "noBrief": "暂无今日简报，点击上方按钮生成",
+    "todoSection": "待办事项",
+    "viewAll": "查看全部 →",
+    "taskType": {
+      "registration": "挂号",
+      "bill_pay": "缴费",
+      "ride": "约车",
+      "shopping": "购物"
+    },
+    "markComplete": "标记完成",
+    "taskDone": "任务已完成",
+    "emptyTitle": "还没有添加需要守护的父母",
+    "emptyDesc": "点击\"添加父母\"开始守护，或快速生成演示数据体验功能",
+    "demoGenerated": "演示数据已生成",
+    "generateDemo": "生成演示数据",
+    "addManually": "手动添加父母"
+  },
+  "family": {
+    "selectElder": "选择父母",
+    "members": "家庭成员",
+    "addMember": "+ 添加成员",
+    "memberPhone": "成员手机号（需已注册）",
+    "add": "添加",
+    "confirmRemove": "确认移除？",
+    "remove": "移除",
+    "empty": "暂无家庭成员",
+    "permissions": "权限说明",
+    "selectElderHint": "请先选择一位老人查看家庭管理",
+    "relations": {
+      "child": "子女",
+      "spouse": "配偶",
+      "sibling": "兄弟姐妹",
+      "caregiver": "护工",
+      "other": "其他"
+    },
+    "perms": {
+      "child": "· 子女：查看活动+健康+代办+安全设置",
+      "spouse": "· 配偶：查看活动+健康",
+      "caregiver": "· 护工：查看用药+代办",
+      "audit": "· 所有操作记录在操作日志中，透明可追溯"
+    }
+  },
+  "health": {
+    "selectElder": "选择父母",
+    "selectElderHint": "请先选择一位老人查看健康管理",
+    "medPlan": "用药计划",
+    "addMed": "+ 添加用药",
+    "drugName": "药品名称",
+    "dosage": "剂量 (如1片)",
+    "freq": {
+      "daily8am": "每天一次（早8点）",
+      "twiceDaily": "每天两次（早晚）",
+      "threeDaily": "每天三次",
+      "weekly": "每周一次"
+    },
+    "reminderTimes": "提醒时间 (如08:00,19:00)",
+    "reminder": "提醒",
+    "empty": "暂无用药计划",
+    "markTaken": "标记已服",
+    "takenToday": "今日已服",
+    "confirmDelete": "确认删除？"
+  },
+  "notFound": {
+    "title": "页面未找到",
+    "home": "返回首页"
+  },
+  "legal": {
+    "privacyTitle": "隐私政策",
+    "termsTitle": "服务条款"
+  }
+}

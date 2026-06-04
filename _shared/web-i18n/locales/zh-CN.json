@@ -1,0 +1,63 @@
+{
+  "common": {
+    "loading": "加载中...",
+    "save": "保存",
+    "cancel": "取消",
+    "delete": "删除",
+    "confirm": "确认",
+    "search": "搜索",
+    "back": "返回",
+    "logout": "退出登录",
+    "retry": "重试",
+    "reload": "刷新页面",
+    "noData": "暂无数据",
+    "close": "关闭"
+  },
+  "auth": {
+    "login": "登录",
+    "register": "注册",
+    "phone": "手机号",
+    "password": "密码",
+    "name": "姓名（选填）",
+    "loginPrompt": "已有账号？",
+    "registerPrompt": "没有账号？",
+    "loggingIn": "登录中...",
+    "registering": "注册中...",
+    "invalidCredentials": "手机号或密码错误",
+    "phoneRegistered": "手机号已注册"
+  },
+  "nav": {
+    "dashboard": "仪表盘",
+    "subscriptions": "订阅列表",
+    "optimize": "优化中心",
+    "alerts": "提醒中心",
+    "settings": "设置",
+    "income": "收入管理",
+    "insurance": "社保保障",
+    "tax": "税务中心",
+    "hospitals": "宠物医院",
+    "priceSearch": "价格搜索",
+    "myPets": "我的宠物",
+    "disputes": "鉴定中心",
+    "safety": "安全守护",
+    "tasks": "代办中心",
+    "health": "健康",
+    "family": "家庭管理",
+    "products": "商品库存",
+    "orders": "订单管理",
+    "customers": "客户管理",
+    "expenses": "支出管理",
+    "insights": "AI洞察"
+  },
+  "settings": {
+    "title": "设置",
+    "notifications": "通知设置",
+    "about": "关于",
+    "logout": "退出登录",
+    "language": "语言"
+  },
+  "notFound": {
+    "title": "页面未找到",
+    "home": "返回首页"
+  }
+}

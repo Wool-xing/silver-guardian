@@ -1,0 +1,16 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+slowapi==0.1.9
+dashscope==1.25.18
+sqlalchemy[asyncio]==2.0.36
+asyncpg==0.30.0
+PyJWT==2.10.1
+bcrypt==4.0.1
+pydantic-settings==2.8.1
+alembic==1.14.1
+redis==5.2.1
+python-multipart==0.0.19
+prometheus-fastapi-instrumentator==7.1.0
+pytest==8.3.5
+pytest-asyncio==0.25.3
+httpx==0.28.1

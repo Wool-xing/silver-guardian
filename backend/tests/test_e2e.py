@@ -1,0 +1,231 @@
+"""silver-guardian E2E tests — auth, elders, activity, alerts, medications, tasks, family, health."""
+import pytest
+
+
+@pytest.mark.anyio
+async def test_health(client):
+    r = await client.get("/health")
+    assert r.status_code == 200
+    assert r.json()["status"] == "ok"
+
+
+@pytest.mark.anyio
+async def test_register_and_login(client):
+    r = await client.post("/auth/register", json={"phone": "13800000002", "password": "test1234"})
+    assert r.status_code == 200
+    data = r.json()
+    assert "access_token" in data
+    assert data["phone"] == "13800000002"
+
+    r2 = await client.post("/auth/login", json={"phone": "13800000002", "password": "test1234"})
+    assert r2.status_code == 200
+
+
+@pytest.mark.anyio
+async def test_login_invalid(client):
+    r = await client.post("/auth/login", json={"phone": "13800000002", "password": "wrong123"})
+    assert r.status_code == 401
+
+
+@pytest.mark.anyio
+async def test_elders_list(auth_headers, client):
+    r = await client.post("/elders/", json={"name": "王爷爷", "phone": "13900000002", "relationship": "儿子"}, headers=auth_headers)
+    assert r.status_code == 201
+
+    r2 = await client.get("/elders/", headers=auth_headers)
+    assert r2.status_code == 200
+    data = r2.json()
+    assert data["total"] >= 1
+    assert any(e["name"] == "王爷爷" for e in data["items"])
+
+
+@pytest.mark.anyio
+async def test_elders_crud(auth_headers, client):
+    # Create
+    r = await client.post("/elders/", json={"name": "赵奶奶", "phone": "13900000003", "relationship": "女儿"}, headers=auth_headers)
+    assert r.status_code == 201
+    elder_id = r.json()["id"]
+
+    # Get
+    r2 = await client.get(f"/elders/{elder_id}", headers=auth_headers)
+    assert r2.status_code == 200
+    assert r2.json()["name"] == "赵奶奶"
+
+    # Update
+    r3 = await client.put(f"/elders/{elder_id}", json={"name": "赵奶奶(已更新)", "phone": "13900000003"}, headers=auth_headers)
+    assert r3.status_code == 200
+    assert "已更新" in r3.json()["name"]
+
+
+@pytest.mark.anyio
+async def test_elders_get_404(auth_headers, client):
+    r = await client.get("/elders/nonexistent", headers=auth_headers)
+    assert r.status_code == 404
+
+
+@pytest.mark.anyio
+async def test_elders_no_token(client):
+    r = await client.get("/elders/")
+    assert r.status_code == 401
+
+
+@pytest.mark.anyio
+async def test_activity_log_and_list(auth_headers, client):
+    # Create elder first
+    r = await client.post("/elders/", json={"name": "孙爷爷", "phone": "13900000004"}, headers=auth_headers)
+    elder_id = r.json()["id"]
+
+    # Log activity
+    r2 = await client.post("/activity/", json={"elder_id": elder_id, "record_type": "steps", "data": {"steps": 6000, "goal": 8000}}, headers=auth_headers)
+    assert r2.status_code == 201
+
+    # List activity
+    r3 = await client.get(f"/activity/{elder_id}", headers=auth_headers)
+    assert r3.status_code == 200
+    assert r3.json()["total"] >= 1
+
+
+@pytest.mark.anyio
+async def test_activity_unauthorized(auth_headers, client):
+    """Can't access another guardian's elder."""
+    r = await client.get("/activity/00000000-0000-0000-0000-000000000001", headers=auth_headers)
+    assert r.status_code == 403
+
+
+@pytest.mark.anyio
+async def test_alerts_crud(auth_headers, client):
+    r = await client.post("/elders/", json={"name": "周奶奶"}, headers=auth_headers)
+    elder_id = r.json()["id"]
+
+    r2 = await client.post("/alerts/", json={"elder_id": elder_id, "alert_type": "fraud", "title": "疑似诈骗电话", "severity": "high"}, headers=auth_headers)
+    assert r2.status_code == 201
+    alert_id = r2.json()["id"]
+
+    r3 = await client.get(f"/alerts/{elder_id}", headers=auth_headers)
+    assert r3.status_code == 200
+    assert r3.json()["total"] >= 1
+
+    r4 = await client.put(f"/alerts/{alert_id}/resolve", headers=auth_headers)
+    assert r4.status_code == 200
+
+
+@pytest.mark.anyio
+async def test_fraud_check(auth_headers, client):
+    r = await client.post("/elders/", json={"name": "吴爷爷"}, headers=auth_headers)
+    elder_id = r.json()["id"]
+
+    r2 = await client.post("/alerts/fraud-check", json={
+        "elder_id": elder_id,
+        "check_type": "sms",
+        "content": "您好，我是公安局的，您的身份证涉嫌洗钱，请将资金转入安全账户配合调查"
+    }, headers=auth_headers)
+    assert r2.status_code == 200
+    data = r2.json()
+    assert data["is_suspicious"] is True
+    assert data["risk_level"] == "high"
+
+
+@pytest.mark.anyio
+async def test_fraud_check_low_risk(auth_headers, client):
+    r = await client.post("/elders/", json={"name": "郑奶奶"}, headers=auth_headers)
+    elder_id = r.json()["id"]
+
+    r2 = await client.post("/alerts/fraud-check", json={
+        "elder_id": elder_id,
+        "check_type": "sms",
+        "content": "今天天气不错，记得按时吃饭"
+    }, headers=auth_headers)
+    assert r2.status_code == 200
+    data = r2.json()
+    assert data["is_suspicious"] is False
+
+
+@pytest.mark.anyio
+async def test_medications_crud(auth_headers, client):
+    r = await client.post("/elders/", json={"name": "黄奶奶"}, headers=auth_headers)
+    elder_id = r.json()["id"]
+
+    r2 = await client.post("/medications/", json={
+        "elder_id": elder_id,
+        "drug_name": "降压药",
+        "dosage": "1片/次",
+        "frequency": "daily",
+        "reminder_times": ["08:00"],
+    }, headers=auth_headers)
+    assert r2.status_code == 201
+    med_id = r2.json()["id"]
+
+    r3 = await client.get(f"/medications/{elder_id}", headers=auth_headers)
+    assert r3.status_code == 200
+    assert r3.json()["total"] >= 1
+
+    r4 = await client.put(f"/medications/{med_id}", json={
+        "elder_id": elder_id, "drug_name": "降压药(络活喜)", "dosage": "1片/次", "frequency": "daily"
+    }, headers=auth_headers)
+    assert r4.status_code == 200
+
+    r5 = await client.delete(f"/medications/{med_id}", headers=auth_headers)
+    assert r5.status_code == 200
+
+
+@pytest.mark.anyio
+async def test_tasks_crud(auth_headers, client):
+    r = await client.post("/elders/", json={"name": "刘爷爷"}, headers=auth_headers)
+    elder_id = r.json()["id"]
+
+    r2 = await client.post("/tasks/", json={"elder_id": elder_id, "task_type": "shopping", "task_data": {"item": "米面油"}}, headers=auth_headers)
+    assert r2.status_code == 201
+    task_id = r2.json()["id"]
+
+    r3 = await client.get("/tasks/", headers=auth_headers)
+    assert r3.status_code == 200
+    assert r3.json()["total"] >= 1
+
+    r4 = await client.put(f"/tasks/{task_id}", json={"status": "in_progress"}, headers=auth_headers)
+    assert r4.status_code == 200
+
+    r5 = await client.post(f"/tasks/{task_id}/complete?result_summary=已购买", headers=auth_headers)
+    assert r5.status_code == 200
+    assert r5.json()["status"] == "done"
+
+
+@pytest.mark.anyio
+async def test_family_management(auth_headers, client):
+    r = await client.post("/elders/", json={"name": "杨爷爷"}, headers=auth_headers)
+    elder_id = r.json()["id"]
+
+    # Register another user as family member
+    r2 = await client.post("/auth/register", json={"phone": "13800000099", "password": "test1234", "full_name": "杨女儿"})
+
+    # Add family
+    r3 = await client.post(f"/family/{elder_id}", json={"elder_id": elder_id, "guardian_phone": "13800000099", "relationship": "女儿"}, headers=auth_headers)
+    assert r3.status_code == 200
+
+    # List family
+    r4 = await client.get(f"/family/{elder_id}", headers=auth_headers)
+    assert r4.status_code == 200
+    assert r4.json()["total"] >= 2  # creator + added
+
+    # Remove family member
+    member_id = r3.json()["guardian_id"]
+    r5 = await client.delete(f"/family/{elder_id}/{member_id}", headers=auth_headers)
+    assert r5.status_code == 200
+
+
+@pytest.mark.anyio
+async def test_briefs(auth_headers, client):
+    r = await client.post("/elders/", json={"name": "何奶奶"}, headers=auth_headers)
+    elder_id = r.json()["id"]
+
+    # Log some activity first
+    await client.post("/activity/", json={"elder_id": elder_id, "record_type": "steps", "data": {"steps": 5000}}, headers=auth_headers)
+    await client.post("/activity/", json={"elder_id": elder_id, "record_type": "location", "data": {"name": "小区花园"}}, headers=auth_headers)
+
+    r2 = await client.post(f"/briefs/{elder_id}", headers=auth_headers)
+    assert r2.status_code == 200
+    data = r2.json()
+    assert data["steps"] == 5000
+
+    r3 = await client.get(f"/briefs/{elder_id}", headers=auth_headers)
+    assert r3.status_code == 200
+    assert r3.json()["total"] >= 1

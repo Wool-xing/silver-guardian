@@ -1,0 +1,5 @@
+CREATE DATABASE subsai;
+CREATE DATABASE virtue;
+CREATE DATABASE pettrust;
+CREATE DATABASE silver_guardian;
+CREATE DATABASE smb_ai_os;

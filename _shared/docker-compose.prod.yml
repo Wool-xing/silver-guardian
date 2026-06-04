@@ -1,0 +1,191 @@
+# Production Docker Compose — 5 products + PostgreSQL + Redis + Nginx
+# Usage: docker compose -f docker-compose.prod.yml up -d
+
+version: "3.9"
+
+services:
+  # ── Infrastructure ──
+  postgres:
+    image: postgres:16-alpine
+    container_name: fiveprod-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 256M
+
+  redis:
+    image: redis:7-alpine
+    container_name: fiveprod-redis
+    restart: always
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-}
+    volumes:
+      - redisdata:/data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "30m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+        reservations:
+          memory: 128M
+
+  # ── Products ──
+  subsai:
+    build: ../subsai/backend
+    restart: always
+    environment:
+      - SUBSAI_DATABASE_URL=postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/subsai
+      - SUBSAI_REDIS_URL=redis://:${REDIS_PASSWORD}@redis:6379/0
+      - SUBSAI_SECRET_KEY=${SUBSAI_SECRET_KEY:?required}
+      - SUBSAI_DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY:-}
+      - SUBSAI_ENVIRONMENT=production
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - backend
+
+  virtue:
+    build: ../virtue/backend
+    restart: always
+    environment:
+      - VIRTUE_DATABASE_URL=postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/virtue
+      - VIRTUE_REDIS_URL=redis://:${REDIS_PASSWORD}@redis:6379/1
+      - VIRTUE_SECRET_KEY=${VIRTUE_SECRET_KEY:?required}
+      - VIRTUE_DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY:-}
+      - VIRTUE_ENVIRONMENT=production
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - backend
+
+  pettrust:
+    build: ../pettrust/backend
+    restart: always
+    environment:
+      - PETTRUST_DATABASE_URL=postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/pettrust
+      - PETTRUST_REDIS_URL=redis://:${REDIS_PASSWORD}@redis:6379/2
+      - PETTRUST_SECRET_KEY=${PETTRUST_SECRET_KEY:?required}
+      - PETTRUST_DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY:-}
+      - PETTRUST_ENVIRONMENT=production
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - backend
+
+  silver-guardian:
+    build: ../silver-guardian/backend
+    restart: always
+    environment:
+      - SILVERGUARDIAN_DATABASE_URL=postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/silver_guardian
+      - SILVERGUARDIAN_REDIS_URL=redis://:${REDIS_PASSWORD}@redis:6379/3
+      - SILVERGUARDIAN_SECRET_KEY=${SILVERGUARDIAN_SECRET_KEY:?required}
+      - SILVERGUARDIAN_DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY:-}
+      - SILVERGUARDIAN_ENVIRONMENT=production
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - backend
+
+  smb-ai-os:
+    build: ../smb-ai-os/backend
+    restart: always
+    environment:
+      - SMBAIOS_DATABASE_URL=postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/smb_ai_os
+      - SMBAIOS_REDIS_URL=redis://:${REDIS_PASSWORD}@redis:6379/4
+      - SMBAIOS_SECRET_KEY=${SMBAIOS_SECRET_KEY:?required}
+      - SMBAIOS_DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY:-}
+      - SMBAIOS_ENVIRONMENT=production
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - backend
+
+  # ── Reverse Proxy ──
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: fiveprod-nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+        reservations:
+          memory: 64M
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+      - ../subsai/web/dist:/usr/share/nginx/html/subsai:ro
+      - ../virtue/web/dist:/usr/share/nginx/html/virtue:ro
+      - ../pettrust/web/dist:/usr/share/nginx/html/pettrust:ro
+      - ../silver-guardian/web/dist:/usr/share/nginx/html/silver-guardian:ro
+      - ../smb-ai-os/web/dist:/usr/share/nginx/html/smb-ai-os:ro
+    depends_on:
+      - subsai
+      - virtue
+      - pettrust
+      - silver-guardian
+      - smb-ai-os
+    networks:
+      - backend
+
+volumes:
+  pgdata:
+  redisdata:
+
+networks:
+  backend:
+    driver: bridge

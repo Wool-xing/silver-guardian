@@ -1,0 +1,63 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "search": "Search",
+    "back": "Back",
+    "logout": "Logout",
+    "retry": "Retry",
+    "reload": "Reload Page",
+    "noData": "No data available",
+    "close": "Close"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "phone": "Phone Number",
+    "password": "Password",
+    "name": "Name (optional)",
+    "loginPrompt": "Already have an account?",
+    "registerPrompt": "No account yet?",
+    "loggingIn": "Logging in...",
+    "registering": "Registering...",
+    "invalidCredentials": "Invalid phone or password",
+    "phoneRegistered": "Phone already registered"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "subscriptions": "Subscriptions",
+    "optimize": "Optimization",
+    "alerts": "Alerts",
+    "settings": "Settings",
+    "income": "Income",
+    "insurance": "Insurance",
+    "tax": "Tax",
+    "hospitals": "Hospitals",
+    "priceSearch": "Price Search",
+    "myPets": "My Pets",
+    "disputes": "Disputes",
+    "safety": "Safety",
+    "tasks": "Tasks",
+    "health": "Health",
+    "family": "Family",
+    "products": "Products",
+    "orders": "Orders",
+    "customers": "Customers",
+    "expenses": "Expenses",
+    "insights": "AI Insights"
+  },
+  "settings": {
+    "title": "Settings",
+    "notifications": "Notifications",
+    "about": "About",
+    "logout": "Logout",
+    "language": "Language"
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "home": "Back to Home"
+  }
+}

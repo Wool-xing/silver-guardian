@@ -1,0 +1,191 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "search": "Search",
+    "back": "Back",
+    "logout": "Logout",
+    "retry": "Retry",
+    "reload": "Reload Page",
+    "noData": "No data available",
+    "close": "Close"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "phone": "Phone Number",
+    "password": "Password",
+    "name": "Name (optional)",
+    "loginPrompt": "Already have an account?",
+    "registerPrompt": "No account yet?",
+    "loggingIn": "Logging in...",
+    "registering": "Registering...",
+    "invalidCredentials": "Invalid phone or password",
+    "phoneRegistered": "Phone already registered",
+    "phoneRequired": "Phone number is required",
+    "phoneInvalid": "Invalid phone number format",
+    "passwordRequired": "Password is required",
+    "passwordTooShort": "Password must be at least 6 characters",
+    "operationFailed": "Operation failed, please try again",
+    "defaultName": "Child",
+    "appName": "Silver Guardian",
+    "appTagline": "Guarding your parents every day"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "subscriptions": "Subscriptions",
+    "optimize": "Optimization",
+    "alerts": "Alerts",
+    "settings": "Settings",
+    "income": "Income",
+    "insurance": "Insurance",
+    "tax": "Tax",
+    "hospitals": "Hospitals",
+    "priceSearch": "Price Search",
+    "myPets": "My Pets",
+    "disputes": "Disputes",
+    "safety": "Safety",
+    "tasks": "Tasks",
+    "health": "Health",
+    "family": "Family",
+    "products": "Products",
+    "orders": "Orders",
+    "customers": "Customers",
+    "expenses": "Expenses",
+    "insights": "AI Insights"
+  },
+  "settings": {
+    "title": "Settings",
+    "alertNotifications": "Alert Notifications",
+    "savePrefs": "Save Preferences",
+    "prefsSaved": "Preferences saved",
+    "alertItems": {
+      "anomaly": "Anomaly Activity Alert",
+      "anomalyDesc": "Alert when steps drop sharply or prolonged inactivity detected",
+      "fraud": "Fraud Risk Alert",
+      "fraudDesc": "Alert when suspicious calls or messages are detected",
+      "medication": "Medication Reminder",
+      "medicationDesc": "Alert when elder misses a scheduled medication",
+      "dailyBrief": "Daily Brief Push",
+      "dailyBriefDesc": "Push previous day activity brief at 9am daily"
+    },
+    "emergencyContacts": "Emergency Contacts",
+    "emergencyDesc": "These contacts will be notified first in emergencies",
+    "namePlaceholder": "Name",
+    "phonePlaceholder": "Phone Number",
+    "addContact": "Add Contact",
+    "about": "About",
+    "appName": "Silver Guardian v1.0.0",
+    "appDesc": "AI-powered remote elderly care platform — Activity Monitoring · Fraud Interception · Medication Reminders · Remote Assistance",
+    "logout": "Logout",
+    "language": "Language"
+  },
+  "errorBoundary": {
+    "title": "Something went wrong",
+    "unknownError": "Unknown error"
+  },
+  "pagination": {
+    "showing": "Showing {{start}}-{{end}} of {{total}}",
+    "prev": "Previous",
+    "next": "Next"
+  },
+  "dashboard": {
+    "title": "Guardian Dashboard",
+    "subtitle": "Daily well-being & anomaly detection",
+    "loadFailed": "Load failed: ",
+    "elderCreated": "Elder profile created",
+    "createFailed": "Create failed: ",
+    "briefsRefreshed": "Briefs refreshed for {{count}} elder(s)",
+    "noEldersHint": "No elders yet, add one first",
+    "aiFailed": "AI analysis failed, check API configuration",
+    "aiBriefAll": "AI Brief All",
+    "addElder": "+ Add Elder",
+    "elderName": "Elder name",
+    "elderPhone": "Elder phone",
+    "guardedElders": "Guarded Elders",
+    "pendingAlerts": "Pending Alerts",
+    "pendingTasks": "Pending Tasks",
+    "familyMembers": "Family Members",
+    "anomaly": {
+      "normal": "Normal",
+      "warning": "Warning",
+      "critical": "Critical",
+      "suspicious": "Suspicious"
+    },
+    "recentSteps": "Recent 7-Day Steps",
+    "stepsUnit": " steps",
+    "steps": "Steps",
+    "noBrief": "No brief yet. Click the button above to generate one.",
+    "todoSection": "To-Do",
+    "viewAll": "View All →",
+    "taskType": {
+      "registration": "Registration",
+      "bill_pay": "Bill Pay",
+      "ride": "Ride",
+      "shopping": "Shopping"
+    },
+    "markComplete": "Mark Done",
+    "taskDone": "Task completed",
+    "emptyTitle": "No elders added yet",
+    "emptyDesc": "Click \"Add Elder\" to start guarding, or generate demo data to explore features.",
+    "demoGenerated": "Demo data generated",
+    "generateDemo": "Generate Demo Data",
+    "addManually": "Add Manually"
+  },
+  "family": {
+    "selectElder": "Select Elder",
+    "members": "Family Members",
+    "addMember": "+ Add Member",
+    "memberPhone": "Member phone (must be registered)",
+    "add": "Add",
+    "confirmRemove": "Confirm removal?",
+    "remove": "Remove",
+    "empty": "No family members yet",
+    "permissions": "Permission Notes",
+    "selectElderHint": "Please select an elder to manage family",
+    "relations": {
+      "child": "Child",
+      "spouse": "Spouse",
+      "sibling": "Sibling",
+      "caregiver": "Caregiver",
+      "other": "Other"
+    },
+    "perms": {
+      "child": "· Child: View activity + health + tasks + safety settings",
+      "spouse": "· Spouse: View activity + health",
+      "caregiver": "· Caregiver: View medication + tasks",
+      "audit": "· All operations are recorded in the audit log, transparent and traceable"
+    }
+  },
+  "health": {
+    "selectElder": "Select Elder",
+    "selectElderHint": "Please select an elder to view health management",
+    "medPlan": "Medication Plan",
+    "addMed": "+ Add Medication",
+    "drugName": "Drug Name",
+    "dosage": "Dosage (e.g. 1 tablet)",
+    "freq": {
+      "daily8am": "Once Daily (8 AM)",
+      "twiceDaily": "Twice Daily (Morning & Evening)",
+      "threeDaily": "Three Times Daily",
+      "weekly": "Once Weekly"
+    },
+    "reminderTimes": "Reminder Times (e.g. 08:00,19:00)",
+    "reminder": "Reminder",
+    "empty": "No medication plan yet",
+    "markTaken": "Mark Taken",
+    "takenToday": "Taken Today",
+    "confirmDelete": "Confirm deletion?"
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "home": "Back to Home"
+  },
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms of Service"
+  }
+}
