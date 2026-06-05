@@ -194,10 +194,15 @@ def _drug_matches(name: str, target: str) -> bool:
 def _parse_log_time(taken_at) -> datetime:
     """Parse medication log timestamp."""
     if isinstance(taken_at, datetime):
+        if taken_at.tzinfo is None:
+            return taken_at.replace(tzinfo=timezone.utc)
         return taken_at
     if isinstance(taken_at, str):
         try:
-            return datetime.fromisoformat(taken_at)
+            dt = datetime.fromisoformat(taken_at)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            return dt
         except Exception:
             pass
     return datetime.min.replace(tzinfo=timezone.utc)
