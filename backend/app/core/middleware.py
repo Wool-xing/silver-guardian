@@ -1,11 +1,11 @@
 """Production security middleware and request logging."""
-import os
 import time
 import logging
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import Response
 from app.core.context import set_request_id, get_request_id
+from app.config import settings
 
 logger = logging.getLogger("silver-guardian")
 
@@ -17,7 +17,7 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["X-XSS-Protection"] = "1; mode=block"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
-        if os.getenv("ENVIRONMENT", "development") == "production":
+        if settings.environment == "production":
             response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
         response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
         if not request.url.path.startswith("/docs") and not request.url.path.startswith("/openapi"):
