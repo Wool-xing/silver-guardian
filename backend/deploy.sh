@@ -16,13 +16,23 @@ if [ ! -f .env ]; then
 fi
 
 # Validate required secrets
-for var in POSTGRES_PASSWORD REDIS_PASSWORD SILVERGUARDIAN_SECRET_KEY; do
+for var in REDIS_PASSWORD SILVERGUARDIAN_SECRET_KEY; do
     val=$(grep "^${var}=" .env | cut -d= -f2-)
     if [ -z "$val" ] || [ "$val" = "REPLACE_ME" ] || [ "$val" = "REPLACE_ME_WITH_TOKEN_URLSAFE_32" ]; then
         echo -e "${RED}ERROR: ${var} is not set or has placeholder value in .env${NC}"
         exit 1
     fi
 done
+
+# PostgreSQL requires POSTGRES_PASSWORD (skip if using SQLite)
+db_url=$(grep "^SILVERGUARDIAN_DATABASE_URL=" .env | cut -d= -f2-)
+if echo "$db_url" | grep -q "postgresql"; then
+    val=$(grep "^POSTGRES_PASSWORD=" .env | cut -d= -f2-)
+    if [ -z "$val" ] || [ "$val" = "REPLACE_ME" ]; then
+        echo -e "${RED}ERROR: POSTGRES_PASSWORD is required when using PostgreSQL. Set it in .env${NC}"
+        exit 1
+    fi
+fi
 
 # Build and start
 echo "Building images..."

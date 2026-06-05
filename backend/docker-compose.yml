@@ -20,7 +20,7 @@ services:
     ports:
       - "8003:8000"
     environment:
-      SILVERGUARDIAN_DATABASE_URL: postgresql+asyncpg://postgres:postgres@db:5432/silver_guardian
+      SILVERGUARDIAN_DATABASE_URL: ${SILVERGUARDIAN_DATABASE_URL:-sqlite+aiosqlite:///./demo.db}
       SILVERGUARDIAN_REDIS_URL: redis://redis:6379/0
       SILVERGUARDIAN_SECRET_KEY: ${SILVERGUARDIAN_SECRET_KEY:-}
     depends_on:
