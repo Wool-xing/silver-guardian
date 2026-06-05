@@ -33,6 +33,7 @@ class VitalCreate(BaseModel):
     unit: str = ""
     notes: str = ""
     recorded_by: str = "guardian"
+    model_config = {"extra": "forbid"}
 
 
 router_vitals = APIRouter(prefix="/elders/{elder_id}/vitals", tags=["vitals"])

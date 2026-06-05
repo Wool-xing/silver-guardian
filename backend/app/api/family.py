@@ -22,6 +22,7 @@ class FamilyAddRequest(BaseModel):
     elder_id: str
     guardian_phone: str
     relationship: str
+    model_config = {"extra": "forbid"}
 
 
 class FamilyList(BaseModel):

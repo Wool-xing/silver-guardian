@@ -29,6 +29,7 @@ class AlertCreate(BaseModel):
     title: str
     description: str = ""
     severity: str = "medium"
+    model_config = {"extra": "forbid"}
 
 
 class AlertList(BaseModel):
@@ -43,6 +44,7 @@ class FraudCheckRequest(BaseModel):
     elder_id: str
     check_type: str  # sms, call, link, account
     content: str
+    model_config = {"extra": "forbid"}
 
 
 class FraudCheckResult(BaseModel):

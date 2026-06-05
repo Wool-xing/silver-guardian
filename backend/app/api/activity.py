@@ -24,6 +24,7 @@ class ActivityCreate(BaseModel):
     elder_id: str
     record_type: str
     data: dict | None = None
+    model_config = {"extra": "forbid"}
 
 
 class ActivityList(BaseModel):

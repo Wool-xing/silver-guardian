@@ -27,12 +27,14 @@ class TaskCreate(BaseModel):
     elder_id: str
     task_type: str
     task_data: dict | None = None
+    model_config = {"extra": "forbid"}
 
 
 class TaskUpdate(BaseModel):
     task_type: str | None = None
     task_data: dict | None = None
     status: str | None = None
+    model_config = {"extra": "forbid"}
 
 
 class TaskList(BaseModel):

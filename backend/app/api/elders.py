@@ -31,6 +31,7 @@ class ElderCreate(BaseModel):
     emergency_contacts: dict | None = None
     medical_notes: str = ""
     relationship: str = ""
+    model_config = {"extra": "forbid"}
 
 
 class ElderList(BaseModel):

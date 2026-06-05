@@ -31,6 +31,7 @@ class GeoFenceCreate(BaseModel):
     center_lat: float
     center_lng: float
     radius_meters: int = 500
+    model_config = {"extra": "forbid"}
 
 
 router_fences = APIRouter(prefix="/elders/{elder_id}/geofences", tags=["geofences"])
@@ -127,6 +128,7 @@ class SOSRequest(BaseModel):
     message: str = ""
     lat: float | None = None
     lng: float | None = None
+    model_config = {"extra": "forbid"}
 
 
 @router_sos.post("/")

@@ -31,6 +31,7 @@ class MedicationCreate(BaseModel):
     reminder_times: list | None = None
     start_date: str | None = None
     end_date: str | None = None
+    model_config = {"extra": "forbid"}
 
 
 class MedicationList(BaseModel):
