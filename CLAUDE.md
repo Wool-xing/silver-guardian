@@ -34,9 +34,9 @@ backend/app/
 │   ├── medications.py     # /medications/ + medication logs
 │   ├── tasks.py           # /tasks/ remote tasks
 │   └── family.py          # /family/ members + permissions
-├── models/__init__.py     # 9 tables: User, Elder, GuardianElder, ActivityLog, DailyBrief, Alert, Medication, MedicationLog, Task
-├── core/                  # database.py + security.py
-└── services/              # activity_analyzer.py, fraud_detector.py, brief_generator.py
+├── models/__init__.py     # 12 tables: User, Elder, GuardianElder, ActivityLog, DailyBrief, Alert, Medication, MedicationLog, Task, GeoFence, GeoFenceLog, HealthVital
+├── core/                  # database, security, middleware, limiter, logging, context, _shared_path
+└── services/              # activity_analyzer, fraud_detector, brief_generator, medication_intelligence, ai_client
 ```
 
 ## Data Models
@@ -50,12 +50,17 @@ backend/app/
 - **Medication**: elder_id FK, drug_name, dosage, frequency, reminder_times(JSONB), start_date, end_date
 - **MedicationLog**: medication_id FK, taken_at, confirmed_by
 - **Task**: elder_id FK, guardian_id FK, task_type, task_data(JSONB), status, result_summary
+- **GeoFence**: elder_id FK, name, lat, lng, radius_m, is_active
+- **GeoFenceLog**: fence_id FK, elder_id FK, event_type(enter/exit), recorded_at
+- **HealthVital**: elder_id FK, vital_type, value, unit, recorded_at
 
 ## Differentiated Features
 
 - **Fraud detection** (`_shared/regional/fraud.py`): weighted risk scoring (0-100), phone number analysis, call pattern tracking, URL/shortened-link detection
 - **Activity monitoring**: step tracking, location history, daily AI briefs
 - **Medication reminders**: scheduled medication with adherence tracking
+- **Geo-fencing**: electronic fence zones with enter/exit alerts
+- **Health vitals**: blood pressure, blood sugar, heart rate tracking with trend analysis
 
 ## Ports
 
