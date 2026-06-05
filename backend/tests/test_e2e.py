@@ -279,3 +279,45 @@ async def test_medication_log(auth_headers, client):
     med_id = r2.json()["id"]
     r3 = await client.post(f"/medications/{med_id}/log", json={"taken_at": "2026-06-05T08:00:00"}, headers=auth_headers)
     assert r3.status_code in (200, 201)
+
+# ── Auth: refresh, logout, GDPR, me ──
+
+@pytest.mark.anyio
+async def test_refresh_flow(client):
+    r = await client.post("/auth/register", json={"phone": "13999999901", "password": "test1234"})
+    assert r.status_code == 200
+    refresh = r.json()["refresh_token"]
+    r2 = await client.post("/auth/refresh", json={"refresh_token": refresh})
+    assert r2.status_code == 200
+    assert "access_token" in r2.json()
+
+@pytest.mark.anyio
+async def test_logout_invalidates(client):
+    r = await client.post("/auth/register", json={"phone": "13999999902", "password": "test1234"})
+    token = r.json()["access_token"]
+    headers = {"Authorization": f"Bearer {token}"}
+    await client.post("/auth/logout", headers=headers)
+    r2 = await client.get("/elders/", headers=headers)
+    assert r2.status_code == 401
+
+@pytest.mark.anyio
+async def test_gdpr_export(client):
+    r = await client.post("/auth/register", json={"phone": "13999999903", "password": "test1234"})
+    token = r.json()["access_token"]
+    headers = {"Authorization": f"Bearer {token}"}
+    r2 = await client.get("/auth/me/export", headers=headers)
+    assert r2.status_code == 200
+    assert "user" in r2.json()
+
+@pytest.mark.anyio
+async def test_gdpr_delete(client):
+    r = await client.post("/auth/register", json={"phone": "13999999904", "password": "test1234"})
+    token = r.json()["access_token"]
+    headers = {"Authorization": f"Bearer {token}"}
+    await client.delete("/auth/me", headers=headers)
+    assert r.status_code == 200
+
+@pytest.mark.anyio
+async def test_health(client):
+    r = await client.get("/health")
+    assert r.status_code == 200
