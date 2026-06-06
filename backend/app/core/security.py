@@ -20,6 +20,7 @@ async def get_redis() -> aioredis.Redis:
             settings.redis_url,
             password=settings.redis_password or None,
             decode_responses=True,
+            socket_connect_timeout=1,
         )
     return _redis
 
