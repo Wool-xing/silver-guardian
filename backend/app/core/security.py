@@ -10,6 +10,7 @@ from app.config import settings
 TOKEN_BLACKLIST_PREFIX = "blacklist:"
 
 _redis: aioredis.Redis | None = None
+_redis_unavailable: bool = False
 _blacklist_fallback: set[str] = set()  # in-memory fallback when Redis unavailable
 
 
@@ -36,21 +37,29 @@ def _token_remaining_seconds(token: str) -> int:
 
 
 async def add_to_blacklist(token: str) -> None:
+    global _redis_unavailable
+    _blacklist_fallback.add(token)
+    if _redis_unavailable:
+        return
     try:
         r = await get_redis()
         await r.setex(f"{TOKEN_BLACKLIST_PREFIX}{token}", _token_remaining_seconds(token), "1")
     except Exception:
-        _blacklist_fallback.add(token)  # Redis unavailable — use in-memory fallback
+        _redis_unavailable = True
 
 
 async def is_blacklisted(token: str) -> bool:
+    global _redis_unavailable
     if token in _blacklist_fallback:
         return True
+    if _redis_unavailable:
+        return False
     try:
         r = await get_redis()
         return await r.exists(f"{TOKEN_BLACKLIST_PREFIX}{token}") > 0
     except Exception:
-        return token in _blacklist_fallback
+        _redis_unavailable = True
+        return False
 
 
 # Legacy sync wrappers
