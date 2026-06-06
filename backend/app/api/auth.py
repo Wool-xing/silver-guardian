@@ -219,6 +219,8 @@ async def update_currency_pref(request: Request, data: CurrencyPref, db: AsyncSe
 
 
 async def ensure_demo_user(db: AsyncSession):
+    if not settings.demo_phone or not settings.demo_password:
+        return
     existing = (await db.execute(select(User).where(User.phone == settings.demo_phone))).scalars().first()
     if existing:
         return
