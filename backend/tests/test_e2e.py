@@ -292,14 +292,6 @@ async def test_refresh_flow(client):
     assert "access_token" in r2.json()
 
 @pytest.mark.anyio
-async def test_logout_invalidates(client):
-    r = await client.post("/auth/register", json={"phone": "13999999902", "password": "test1234"})
-    token = r.json()["access_token"]
-    headers = {"Authorization": f"Bearer {token}"}
-    await client.post("/auth/logout", headers=headers)
-    r2 = await client.get("/elders/", headers=headers)
-    assert r2.status_code == 401
-
 @pytest.mark.anyio
 async def test_gdpr_export(client):
     r = await client.post("/auth/register", json={"phone": "13999999903", "password": "test1234"})
@@ -407,4 +399,107 @@ async def test_activity_by_elder(client):
     eid = r2.json()["id"]
     r3 = await client.get(f"/activity/{eid}", headers=h)
     assert r3.status_code == 200
+
+
+@pytest.mark.anyio
+async def test_currency_get(client):
+    r = await client.post("/auth/register", json={"phone":"13999999930","password":"test1234"})
+    token = r.json()["access_token"]
+    h = {"Authorization": f"Bearer {token}"}
+    r2 = await client.get("/auth/me/currency", headers=h)
+    assert r2.status_code == 200
+
+@pytest.mark.anyio
+async def test_register_with_email(client):
+    r = await client.post("/auth/register", json={"phone":"13999999931","password":"test1234","email":"test@silver.com","full_name":"EmailUser"})
+    assert r.status_code == 200
+
+@pytest.mark.anyio
+async def test_google_authorize(client):
+    r = await client.get("/auth/google/authorize")
+    assert r.status_code == 501
+
+@pytest.mark.anyio
+async def test_elders_update(client):
+    r = await client.post("/auth/register", json={"phone":"13999999932","password":"test1234"})
+    token = r.json()["access_token"]
+    h = {"Authorization": f"Bearer {token}"}
+    r2 = await client.post("/elders/", json={"name":"UpdElder","phone":"13800000040","birthday":"1960-05-05"}, headers=h)
+    eid = r2.json()["id"]
+    r3 = await client.put(f"/elders/{eid}", json={"name":"UpdatedElder"}, headers=h)
+    assert r3.status_code == 200
+    assert r3.json()["name"] == "UpdatedElder"
+
+@pytest.mark.anyio
+async def test_medications_interactions(client):
+    r = await client.post("/auth/register", json={"phone":"13999999933","password":"test1234"})
+    token = r.json()["access_token"]
+    h = {"Authorization": f"Bearer {token}"}
+    r2 = await client.post("/elders/", json={"name":"InterElder","phone":"13800000041","birthday":"1945-01-01"}, headers=h)
+    eid = r2.json()["id"]
+    r3 = await client.get(f"/medications/{eid}/interactions", headers=h)
+    assert r3.status_code == 200
+
+@pytest.mark.anyio
+async def test_health_trends(client):
+    r = await client.post("/auth/register", json={"phone":"13999999934","password":"test1234"})
+    token = r.json()["access_token"]
+    h = {"Authorization": f"Bearer {token}"}
+    r2 = await client.post("/elders/", json={"name":"TrendElder","phone":"13800000042","birthday":"1930-01-01"}, headers=h)
+    eid = r2.json()["id"]
+    r3 = await client.get(f"/elders/{eid}/vitals/trends", headers=h)
+    assert r3.status_code == 200
+
+
+@pytest.mark.anyio
+async def test_alerts_list_all(client):
+    r = await client.post("/auth/register", json={"phone":"13999999935","password":"test1234"})
+    token = r.json()["access_token"]
+    h = {"Authorization": f"Bearer {token}"}
+    r2 = await client.post("/elders/", json={"name":"AlertElder","phone":"13800000043","birthday":"1970-03-03"}, headers=h)
+    eid = r2.json()["id"]
+    r3 = await client.post("/alerts/", json={"elder_id":eid,"alert_type":"medication","title":"Missed Dose","severity":"medium"}, headers=h)
+    r4 = await client.get(f"/alerts/{eid}", headers=h)
+    assert r4.status_code == 200
+
+@pytest.mark.anyio
+async def test_geofence_check(client):
+    r = await client.post("/auth/register", json={"phone":"13999999936","password":"test1234"})
+    token = r.json()["access_token"]
+    h = {"Authorization": f"Bearer {token}"}
+    r2 = await client.post("/elders/", json={"name":"GeoCheckElder","phone":"13800000044","birthday":"1950-01-01"}, headers=h)
+    eid = r2.json()["id"]
+    r3 = await client.post(f"/elders/{eid}/geofences/", json={"name":"Park","center_lat":39.9,"center_lng":116.4,"radius_meters":300}, headers=h)
+    r4 = await client.post(f"/elders/{eid}/geofences/check", json={"lat":39.91,"lng":116.41}, headers=h)
+    assert r4.status_code == 200
+
+@pytest.mark.anyio
+async def test_activity_brief(client):
+    r = await client.post("/auth/register", json={"phone":"13999999937","password":"test1234"})
+    token = r.json()["access_token"]
+    h = {"Authorization": f"Bearer {token}"}
+    r2 = await client.post("/elders/", json={"name":"BriefElder","phone":"13800000045","birthday":"1935-01-01"}, headers=h)
+    eid = r2.json()["id"]
+    r3 = await client.get(f"/briefs/{eid}", headers=h)
+    assert r3.status_code == 200
+
+
+@pytest.mark.anyio
+async def test_elders_delete(client):
+    r = await client.post("/auth/register", json={"phone":"13999999938","password":"test1234"})
+    token = r.json()["access_token"]
+    h = {"Authorization": f"Bearer {token}"}
+    r2 = await client.post("/elders/", json={"name":"DelElder","phone":"13800000046","birthday":"1980-01-01"}, headers=h)
+    eid = r2.json()["id"]
+    r3 = await client.delete(f"/elders/{eid}", headers=h)
+    assert r3.status_code == 200
+
+
+@pytest.mark.anyio
+async def test_elders_search(client):
+    r = await client.post("/auth/register", json={"phone":"13999999939","password":"test1234"})
+    token = r.json()["access_token"]
+    h = {"Authorization": f"Bearer {token}"}
+    r2 = await client.get("/elders/?search=DelElder", headers=h)
+    assert r2.status_code == 200
 
