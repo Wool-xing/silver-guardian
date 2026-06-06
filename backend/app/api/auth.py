@@ -6,7 +6,7 @@ import logging
 import secrets
 from fastapi import APIRouter, HTTPException, Depends, Request, Query
 from fastapi.responses import RedirectResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -232,6 +232,13 @@ async def ensure_demo_user(db: AsyncSession):
 class RegisterRequest(BaseModel):
     phone: str = Field(..., min_length=10, max_length=15, pattern=r"^\+?\d+$")
     password: str = Field(..., min_length=8, max_length=128)
+
+    @field_validator("password")
+    @classmethod
+    def password_complexity(cls, v: str) -> str:
+        if not any(c.isalpha() for c in v) or not any(c.isdigit() for c in v):
+            raise ValueError("Password must contain at least one letter and one digit")
+        return v
     email: str | None = Field(default=None, max_length=255)
     full_name: str = ""
     model_config = {"extra": "forbid"}
