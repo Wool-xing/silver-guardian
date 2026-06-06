@@ -39,6 +39,11 @@ async def lifespan(app: FastAPI):
     async with async_session() as db:
         if os.getenv("SEED_DEMO_DATA", "1" if settings.environment == "development" else "0") == "1":
             await auth.ensure_demo_user(db)
+            if settings.environment == "development":
+                import logging as _logging
+                _logging.getLogger(__name__).info(
+                    "Demo account: phone=%s password=%s", settings.demo_phone, settings.demo_password
+                )
     yield
 
 

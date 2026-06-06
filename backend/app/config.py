@@ -1,4 +1,3 @@
-import secrets
 from pydantic_settings import BaseSettings
 
 
@@ -14,7 +13,7 @@ class Settings(BaseSettings):
     environment: str = "development"
 
     demo_phone: str = "13800000000"
-    demo_password: str = secrets.token_urlsafe(12)
+    demo_password: str = "demo1234"
 
     model_config = {"env_prefix": "SILVERGUARDIAN_", "env_file": ".env"}
 
