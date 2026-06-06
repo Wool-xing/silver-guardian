@@ -45,6 +45,7 @@ async def lifespan(app: FastAPI):
                     "Demo account: phone=%s password=%s", settings.demo_phone, settings.demo_password
                 )
     yield
+    await engine.dispose()
 
 
 app = FastAPI(
@@ -97,10 +98,11 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
-    logging.getLogger(__name__).exception("Unhandled error: %s", exc)
+    rid = get_request_id()
+    logging.getLogger(__name__).exception("Unhandled error [%s]: %s", rid, exc)
     return JSONResponse(
         status_code=500,
-        content={"detail": t("errors.internal")},
+        content={"detail": t("errors.internal"), "request_id": rid},
     )
 
 
