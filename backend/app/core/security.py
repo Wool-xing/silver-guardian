@@ -99,7 +99,9 @@ def decode_access_token(token: str) -> str | None:
         return None
 
 
-def decode_refresh_token(token: str) -> str | None:
+async def decode_refresh_token(token: str) -> str | None:
+    if await is_blacklisted(token):
+        return None
     try:
         payload = jwt.decode(token, settings.secret_key, algorithms=[settings.jwt_algorithm])
         if payload.get("type") != "refresh":

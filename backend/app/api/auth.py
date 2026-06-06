@@ -78,7 +78,7 @@ class RefreshRequest(BaseModel):
 @router.post("/refresh")
 @limiter.limit("10/minute")
 async def refresh(request: Request, req: RefreshRequest):
-    user_id = decode_refresh_token(req.refresh_token)
+    user_id = await decode_refresh_token(req.refresh_token)
     if not user_id:
         raise HTTPException(status_code=401, detail=t("auth.invalid_credentials"))
     access_token = create_access_token(user_id)
