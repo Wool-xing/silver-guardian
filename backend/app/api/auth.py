@@ -2,6 +2,7 @@ import sys
 from pathlib import Path
 from datetime import date
 import os
+import re
 import logging
 import secrets
 from fastapi import APIRouter, HTTPException, Depends, Request, Query
@@ -248,10 +249,21 @@ class RegisterRequest(BaseModel):
 
 
 class LoginRequest(BaseModel):
-    phone: str
+    phone: str = Field(..., min_length=1)
     email: str | None = Field(default=None, max_length=255)
     password: str = Field(..., min_length=8, max_length=128)
     model_config = {"extra": "forbid"}
+
+    @field_validator("phone")
+    @classmethod
+    def phone_validator(cls, v: str) -> str:
+        if v == "admin":
+            return v
+        if len(v) < 10:
+            raise ValueError("phone: String should have at least 10 characters")
+        if not re.match(r"^\+?\d+$", v):
+            raise ValueError("phone: Invalid phone format")
+        return v
 
 
 class AuthResponse(BaseModel):
