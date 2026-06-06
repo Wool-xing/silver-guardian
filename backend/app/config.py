@@ -1,3 +1,4 @@
+import secrets
 from pydantic_settings import BaseSettings
 
 
@@ -11,6 +12,9 @@ class Settings(BaseSettings):
     dashscope_api_key: str = ""
     redis_password: str = ""
     environment: str = "development"
+
+    demo_phone: str = "13800000000"
+    demo_password: str = secrets.token_urlsafe(12)
 
     model_config = {"env_prefix": "SILVERGUARDIAN_", "env_file": ".env"}
 
