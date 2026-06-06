@@ -79,6 +79,14 @@ async def add_api_version(request: Request, call_next):
 from fastapi.responses import JSONResponse
 
 
+from fastapi.exceptions import RequestValidationError
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    return JSONResponse(status_code=422, content={"detail": t("errors.validation")})
+
+
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
     logging.getLogger(__name__).exception("Unhandled error: %s", exc)

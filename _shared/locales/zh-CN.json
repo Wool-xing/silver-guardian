@@ -14,7 +14,8 @@
     "medication_not_found": "用药未找到",
     "no_permission": "无权限访问",
     "no_permission_elder": "无权限访问该老人数据",
-    "budget_not_found": "预算不存在"
+    "budget_not_found": "预算不存在",
+    "validation": "请求数据格式错误"
   },
   "subsai": {
     "title": "SubsAI 订阅管家",

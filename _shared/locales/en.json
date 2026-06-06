@@ -14,7 +14,8 @@
     "medication_not_found": "Medication not found",
     "no_permission": "Access denied",
     "no_permission_elder": "No permission to access this elder's data",
-    "budget_not_found": "Budget not found"
+    "budget_not_found": "Budget not found",
+    "validation": "Invalid request data"
   },
   "subsai": {
     "title": "SubsAI — Subscription Manager",
