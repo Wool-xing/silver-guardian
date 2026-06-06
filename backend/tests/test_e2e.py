@@ -503,3 +503,9 @@ async def test_elders_search(client):
     r2 = await client.get("/elders/?search=DelElder", headers=h)
     assert r2.status_code == 200
 
+
+@pytest.mark.anyio
+async def test_first_register_seeds_demo(client):
+    r = await client.post("/auth/register", json={"phone":"13999999940","password":"test1234"})
+    assert r.status_code == 200
+
