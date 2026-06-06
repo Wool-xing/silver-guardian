@@ -84,7 +84,10 @@ from fastapi.exceptions import RequestValidationError
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
-    return JSONResponse(status_code=422, content={"detail": t("errors.validation")})
+    first_error = exc.errors()[0] if exc.errors() else {}
+    field = first_error.get("loc", ["body"])[-1]
+    msg = first_error.get("msg", "Invalid input")
+    return JSONResponse(status_code=422, content={"detail": f"{field}: {msg}"})
 
 
 @app.exception_handler(Exception)
