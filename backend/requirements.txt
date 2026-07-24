@@ -4,13 +4,13 @@ slowapi==0.1.9
 dashscope==1.25.18
 sqlalchemy[asyncio]==2.0.36
 asyncpg==0.30.0
-PyJWT==2.10.1
+PyJWT==2.13.0
 bcrypt==4.0.1
 pydantic-settings==2.8.1
 alembic==1.14.1
 redis==5.2.1
-python-multipart==0.0.19
+python-multipart==0.0.31
 prometheus-fastapi-instrumentator==7.1.0
-pytest==8.3.5
+pytest==9.0.3
 pytest-asyncio==0.25.3
 httpx==0.28.1
